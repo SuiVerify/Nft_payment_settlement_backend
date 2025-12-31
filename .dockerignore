@@ -1,0 +1,55 @@
+# Dependencies
+node_modules
+bun.lockb
+package-lock.json
+
+# Build artifacts
+dist
+build
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*.swn
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Documentation
+*.md
+!README.md
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Testing
+coverage
+.nyc_output
+test
+tests
+__tests__
+
+# Misc
+.editorconfig
+.prettierrc
+.eslintrc*
+tsconfig.json
