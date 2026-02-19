@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # Protocol Payment Microservice
+  protocol-pay-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: suiverify-protocol-pay
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env.local
+    volumes:
+      # Mount data directory for protocol config
+      - ./data:/app/data:ro
+    networks:
+      - suiverify-network
+    healthcheck:
+      test: ["CMD", "bun", "run", "-e", "fetch('http://localhost:3001/api/settlement/health').then(r => r.ok ? process.exit(0) : process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Security options
+    security_opt:
+      - no-new-privileges:true
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+
+networks:
+  suiverify-network:
+    driver: bridge

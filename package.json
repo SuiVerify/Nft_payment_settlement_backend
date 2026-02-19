@@ -4,11 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "dev": "ts-node src/server.ts",
-    "dev:watch": "nodemon --exec ts-node src/server.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "bun build src/server.ts --outdir dist --target node",
+    "start": "bun dist/server.js",
+    "dev": "bun --watch src/server.ts",
+    "dev:hot": "bun --hot src/server.ts",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "docker:build": "docker build -t suiverify-protocol-pay:latest .",
+    "docker:run": "docker run -p 3001:3001 --env-file .env suiverify-protocol-pay:latest",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f protocol-pay-service",
+    "docker:rebuild": "docker-compose up -d --build"
   },
   "repository": {
     "type": "git",
