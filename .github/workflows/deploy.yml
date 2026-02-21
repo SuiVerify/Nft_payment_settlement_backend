@@ -65,20 +65,20 @@ jobs:
           script: |
             set -e
 
-            echo "🔐 Logging into ECR..."
+            echo "Logging into ECR..."
             aws ecr get-login-password --region ${{ env.AWS_REGION }} | docker login --username AWS --password-stdin ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com
 
-            echo "📦 Pulling latest image..."
+            echo "Pulling latest image..."
             docker pull ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}
 
-            echo "🛑 Stopping old container..."
+            echo "Stopping old container..."
             docker stop protocol-pay || true
             docker rm protocol-pay || true
 
-            echo "📝 Writing env file..."
+            echo "Writing env file..."
             echo "${{ secrets.PROTOCOL_PAY_ENV }}" > ~/protocol-pay.env
 
-            echo "🚀 Starting new container..."
+            echo "Starting new container..."
             docker run -d \
               --name protocol-pay \
               --restart unless-stopped \
@@ -86,8 +86,8 @@ jobs:
               -p 3001:3001 \
               ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}
 
-            echo "🧹 Cleaning up old images..."
+            echo "Cleaning up old images..."
             docker image prune -f
 
-            echo "✅ Protocol Pay deployed successfully"
+            echo "Protocol Pay deployed successfully"
             docker ps --filter name=protocol-pay --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
