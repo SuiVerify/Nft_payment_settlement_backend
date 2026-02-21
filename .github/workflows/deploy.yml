@@ -2,7 +2,7 @@ name: Deploy Protocol Pay
 
 on:
   push:
-    branches: [dev]
+    branches: [main]
 
 env:
   AWS_REGION: ap-south-1
